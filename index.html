@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOP SERVIDORES SAMP</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'Pricedown';
+            src: url('https://www.fontsquirrel.com/fonts/download/pricedown') format('truetype');
+        }
+
+        @font-face {
+            font-family: 'Emoji';
+            src: url('https://www.unicode.org/Public/emoji/12.0/emoji-sequences.txt') format('text/plain');
+        }
+
+        :root {
+            --bg-primary: #18191a;
+            --text-primary: #e4e6eb;
+            --card-bg: #242526;
+            --border-color: #3a3b3c;
+            --accent-color: #2e89ff;
+            --header-bg: #242526;
+            --header-text: #ffffff;
+            --dev-color: #EB1414;
+            --vip-color: #2e89ff;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', 'Emoji', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s, color 0.3s;
+            font-size: 16px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: var(--header-bg);
+            color: var(--header-text);
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header .header-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-family: 'Pricedown', sans-serif;
+            font-size: 2.5em;
+            letter-spacing: 0.05em;
+        }
+
+        .header-title a {
+            color: var(--header-text);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .online-counter {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            font-size: 1.5em;
+            cursor: pointer;
+            color: var(--header-text);
+            padding: 0;
+        }
+
+        .notification-icon {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #EB1414;
+            color: white;
+            border-radius: 50%;
+            padding: 4px 6px;
+            font-size: 0.7em;
+            font-weight: bold;
+            display: none;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .user-profile img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--accent-color);
+            object-fit: cover;
+        }
+
+        .user-profile span.dev-nick {
+            color: var(--dev-color);
+            font-weight: 600;
+            position: relative;
+        }
+
+        @keyframes developer-glow {
+            0% { text-shadow: 0 0 5px var(--dev-color); }
+            50% { text-shadow: 0 0 10px var(--dev-color), 0 0 20px var(--dev-color); }
+            100% { text-shadow: 0 0 5px var(--dev-color); }
+        }
+
+        .dev-nick.animate {
+            animation: developer-glow 2s infinite ease-in-out;
+        }
+
+        @keyframes vip-glow {
+            0% { text-shadow: 0 0 5px var(--vip-color); }
+            50% { text-shadow: 0 0 10px var(--vip-color), 0 0 20px var(--vip-color); }
+            100% { text-shadow: 0 0 5px var(--vip-color); }
+        }
+
+        .vip-tag.animate {
+            animation: vip-glow 2s infinite ease-in-out;
+        }
+
+        .user-menu {
+            position: absolute;
+            top: 55px;
+            right: 0;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 250px;
+            padding: 10px 0;
+            z-index: 1000;
+        }
+
+        .user-menu .menu-header {
+            padding: 10px 15px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-menu .menu-header h4 {
+            margin: 0;
+        }
+
+        .user-menu ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .user-menu li {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            gap: 10px;
+        }
+
+        .user-menu li:hover {
+            background-color: var(--bg-primary);
+        }
+
+        .user-menu li i {
+            font-size: 1.2em;
+            color: var(--accent-color);
+        }
+
+        .user-menu li.logout-btn {
+            color: #dc3545;
+            font-weight: 600;
+        }
+
+        .user-menu li.logout-btn i {
+            color: #dc3545;
+        }
+
+        .user-menu hr {
+            border: none;
+            border-top: 1px solid var(--border-color);
+            margin: 10px 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .login-box, .profile-box, .moderation-box {
+            max-width: 400px;
+            margin: 80px auto;
+            padding: 25px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            text-align: center;
+            background: var(--card-bg);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .login-box h2, .profile-box h2, .moderation-box h2 {
+            margin-top: 0;
+            color: var(--accent-color);
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+
+        .profile-box img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent-color);
+            margin-bottom: 15px;
+        }
+
+        .profile-option {
+            margin: 10px 0;
+        }
+
+        .profile-option button.dev-action-btn {
+            background: var(--card-bg);
+            border: none;
+            color: var(--accent-color);
+            padding: 0;
+            font-size: 1.5em;
+            cursor: pointer;
+        }
+
+        .fa-cog {
+            animation: spin 4s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        input::placeholder, select, textarea {
+            color: #aaa;
+        }
+
+        textarea {
+            width: calc(100% - 22px);
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            box-sizing: border-box;
+            min-height: 100px;
+        }
+
+        input[type="text"], input[type="file"], input[type="email"], select, input[type="password"] {
+            width: calc(100% - 22px);
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 16px;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .dev-login-email-container {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .dev-login-email-container input {
+            flex-grow: 1;
+        }
+
+        .dev-login-email-container button {
+            white-space: nowrap;
+            padding: 10px 15px;
+            font-size: 14px;
+        }
+
+        button {
+            padding: 12px 20px;
+            font-size: 18px;
+            background: var(--accent-color);
+            color: var(--header-text);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        .back-button {
+            background-color: var(--border-color);
+            color: var(--text-primary);
+            margin-top: 15px;
+        }
+
+        .banner {
+            width: 1080px; /* Alterado para 1080px */
+            height: 200px; /* Alterado para 200px */
+            background-image: url('https://i.imgur.com/vH955pX.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            margin: 0 auto;
+        }
+
+        .ranking-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .server-card {
+            border: 2px solid var(--border-color);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: left;
+            background: var(--card-bg);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .server-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .server-card.top1 {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 15px rgba(46, 137, 255, 0.5);
+            animation: pulse-blue 1.5s infinite;
+        }
+
+        @keyframes pulse-blue {
+            0% { transform: scale(1); box-shadow: 0 0 5px var(--accent-color); }
+            50% { transform: scale(1.02); box-shadow: 0 0 15px var(--accent-color); }
+            100% { transform: scale(1); box-shadow: 0 0 5px var(--accent-color); }
+        }
+
+
+        .server-card .info {
+            flex-grow: 1;
+        }
+
+        .server-card .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .server-card h3 {
+            color: var(--accent-color);
+            margin: 0;
+            font-size: 1.6em;
+        }
+
+        .server-card p {
+            margin: 5px 0;
+        }
+
+        .server-card strong {
+            color: var(--accent-color);
+        }
+
+        .server-card small {
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        .disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .analysis-box {
+            text-align: center;
+            margin-bottom: 25px;
+            padding: 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--card-bg);
+        }
+
+        .analysis-box h2 {
+            color: var(--accent-color);
+            font-size: 1.8em;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        #analysisChart {
+            max-width: 250px;
+            margin: 0 auto;
+        }
+
+        .online-members-list {
+            border: 2px solid var(--border-color);
+            padding: 15px;
+            border-radius: 8px;
+            background: var(--card-bg);
+            margin-top: 25px;
+        }
+
+        .online-members-list h3 {
+            margin-top: 0;
+            color: var(--accent-color);
+        }
+
+        .online-members-list ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .online-members-list li {
+            padding: 5px 0;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .online-members-list li:last-child {
+            border-bottom: none;
+        }
+
+        .online-members-list li span {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .online-member-name {
+            animation: member-pulse 2s infinite ease-in-out;
+        }
+
+        @keyframes member-pulse {
+            0% { opacity: 0.8; }
+            50% { opacity: 1; }
+            100% { opacity: 0.8; }
+        }
+
+        .online-members-list li .member-options {
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0.2s, opacity 0.2s;
+            display: flex;
+            gap: 5px;
+            position: absolute;
+            right: 0;
+        }
+
+        .online-members-list li:hover .member-options {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .online-members-list li .member-options button {
+            padding: 5px 10px;
+            font-size: 14px;
+            background-color: var(--card-bg);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 3px;
+        }
+
+        .online-members-list li .member-options button:hover {
+            background-color: var(--border-color);
+        }
+
+        .vip-tag {
+            color: var(--vip-color);
+            font-weight: 600;
+        }
+
+        .moderation-box ul {
+            list-style-type: none;
+            padding: 0;
+            text-align: left;
+        }
+
+        .moderation-box li {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .moderation-box li:last-child {
+            border-bottom: none;
+        }
+
+        .dev-tag {
+            color: var(--dev-color);
+            font-weight: 600;
+            font-size: 0.9em;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .banned-screen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #dc3545;
+            color: white;
+            text-align: center;
+            font-size: 2em;
+        }
+
+        .login-box .dev-login {
+            margin-top: 20px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+
+        .login-box .dev-login input {
+            width: calc(100% - 22px);
+            margin-bottom: 10px;
+        }
+
+        .qr-code {
+            margin: 15px auto;
+            width: 128px;
+            height: 128px;
+        }
+
+        .message-item {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 10px;
+            background: var(--bg-primary);
+            text-align: left;
+        }
+
+        .message-item .sender {
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        .message-item .timestamp {
+            font-size: 0.8em;
+            color: #888;
+            float: right;
+        }
+        
+        .confirm-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .confirm-modal-content {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            width: 300px;
+        }
+        
+        .confirm-modal-content h3 {
+            margin-top: 0;
+        }
+
+        .confirm-modal-content button {
+            margin: 5px;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+<header>
+    <div class="header-title">
+        <h1><a href="#" onclick="showHome()">TOP SERVIDORES SAMP</a></h1>
+        <span class="online-counter" id="online-counter">0</span>
+    </div>
+    <div class="header-controls">
+        <div class="user-profile" id="userProfileHeader" onclick="toggleUserMenu()">
+            <img id="profileImageHeader" src="https://i.imgur.com/9vB4D2h.png" alt="Perfil">
+            <span id="profileNickHeader"></span>
+            <div class="user-menu" id="userMenu" style="display: none;"></div>
+        </div>
+    </div>
+</header>
+<div class="banner" id="siteBanner"></div>
+<div class="container" id="content"></div>
+<script>
+    const forbiddenWords = ["pedofilo", "ofensa", "palavrao", "puto", "caralho"];
+    const devNicks = ["Ryu."];
+    const devPass = "Ericksillvas201003!";
+    const devEmail = "ericksilvinha36@gmail.com";
+    const membersWithAccess = ["BotTeste"];
+
+    let servidores = [
+        { nome: "Brasil Mega RP", ip: "192.168.1.1:7777", jogo: "GTA SA-MP", curtidas: 0, regiao: "Brasil", jogadores: 0 },
+        { nome: "Cidade Vida Real", ip: "192.168.1.2:7777", jogo: "GTA SA-MP", curtidas: 0, regiao: "Brasil", jogadores: 0 },
+        { nome: "Nacional Player", ip: "192.168.1.3:7777", jogo: "GTA SA-MP", curtidas: 0, regiao: "Brasil", jogadores: 0 },
+        { nome: "Los Santos RP", ip: "88.198.53.111:7777", jogo: "GTA SA-MP", curtidas: 0, regiao: "Internacional", jogadores: 0 },
+        { nome: "San Fierro RP", ip: "172.67.165.25:7777", jogo: "GTA SA-MP", curtidas: 0, regiao: "Internacional", jogadores: 0 },
+    ];
+
+    let filtroRegiao = "Brasil";
+    let myChart = null;
+    let onlineMembersInterval = null;
+    let devCode = null;
+
+    function isDeveloper(nick) {
+        return devNicks.includes(nick);
+    }
+
+    function isMember(nick) {
+        return membersWithAccess.includes(nick) || isDeveloper(nick);
+    }
+
+    function getToday() {
+        const today = new Date();
+        return `${today.getFullYear()}-${today.getMonth()}-${today.getDate()}`;
+    }
+
+    function checkBan() {
+        const nick = localStorage.getItem('nick');
+        const userIp = getSimulatedIp();
+        const bannedUsers = JSON.parse(localStorage.getItem('bannedUsers') || '[]');
+
+        if (bannedUsers.some(b => b.nick === nick || b.ip === userIp)) {
+            document.body.innerHTML = `
+                <div class="banned-screen">
+                    <h1>ACESSO NEGADO</h1>
+                    <p>Você foi banido do TopServidoresSAMP.</p>
+                </div>
+            `;
+            return true;
+        }
+        return false;
+    }
+
+    function showLogin() {
+        if (checkBan()) return;
+
+        document.getElementById('content').innerHTML = `
+            <div class="login-box">
+                <h2>Login</h2>
+                <p>Seja bem-vindo(a) ao TOP SERVIDORES SAMP! ??</p>
+                <input type="text" id="nickname" placeholder="Digite seu nick">
+                <br>
+                <div id="dev-login-fields" style="display: none;">
+                    <input type="password" id="dev-password" placeholder="Senha de Desenvolvedor">
+                    <div class="dev-login-email-container">
+                        <input type="email" id="dev-email" placeholder="E-mail de verificação">
+                        <button onclick="sendDevCode()">Receber Código</button>
+                    </div>
+                    <input type="text" id="dev-code" placeholder="Código enviado por e-mail">
+                </div>
+                <button onclick="login()">Entrar</button>
+                <p><a href="#" onclick="enterAnon()">Entrar como Anônimo</a></p>
+                <p style="color:red;" id="error"></p>
+            </div>
+        `;
+        document.getElementById('siteBanner').style.display = 'block';
+        document.getElementById('userProfileHeader').style.display = 'none';
+
+        document.getElementById('nickname').addEventListener('input', function() {
+            const nick = this.value.trim();
+            const devFields = document.getElementById('dev-login-fields');
+            if (isDeveloper(nick)) {
+                devFields.style.display = 'block';
+            } else {
+                devFields.style.display = 'none';
+            }
+        });
+    }
+
+    function sendDevCode() {
+        const email = document.getElementById('dev-email').value;
+        const nick = document.getElementById('nickname').value;
+
+        if (email !== devEmail) {
+            alert('E-mail incorreto para esta conta de desenvolvedor.');
+            return;
+        }
+
+        devCode = Math.floor(100000 + Math.random() * 900000).toString();
+
+        addLoginAttemptNotification(nick, getSimulatedIp(), email, devCode);
+
+        alert(`Um código de 6 dígitos foi enviado para ${email}.`);
+        console.log(`[Simulação] Código enviado para ${email}: ${devCode}`);
+    }
+
+    function login() {
+        const nick = document.getElementById('nickname').value.trim();
+        const errorElement = document.getElementById('error');
+        errorElement.innerText = "";
+
+        if (nick.length < 3) {
+            errorElement.innerText = "Nick muito curto.";
+            return;
+        }
+
+        if (forbiddenWords.some(word => nick.toLowerCase().includes(word))) {
+            errorElement.innerText = "Nick inválido, escolha outro.";
+            return;
+        }
+
+        if (nick === 'Ryu.') {
+            const pass = document.getElementById('dev-password').value;
+            const code = document.getElementById('dev-code').value;
+            const email = document.getElementById('dev-email').value;
+
+            if (pass !== devPass) {
+                errorElement.innerText = "Senha de desenvolvedor incorreta.";
+                addLoginAttemptNotification(nick, getSimulatedIp(), email, 'N/A');
+                return;
+            }
+            if (email !== devEmail) {
+                errorElement.innerText = "E-mail de verificação incorreto.";
+                addLoginAttemptNotification(nick, getSimulatedIp(), email, 'N/A');
+                return;
+            }
+            if (!devCode) {
+                errorElement.innerText = "Clique em 'Receber Código' primeiro.";
+                return;
+            }
+            if (code !== devCode) {
+                errorElement.innerText = "Código de verificação incorreto.";
+                addLoginAttemptNotification(nick, getSimulatedIp(), email, code);
+                return;
+            }
+        } else if (isDeveloper(nick)) {
+            errorElement.innerText = "Apenas o nick 'Ryu.' tem acesso de desenvolvedor.";
+            return;
+        }
+
+        if (checkBan()) return;
+
+        localStorage.setItem('nick', nick);
+        addUserRegistration(nick);
+        addOnlineMember(nick);
+        showHome();
+    }
+
+    function addLoginAttemptNotification(nick, ip, email, code) {
+        let notifications = JSON.parse(localStorage.getItem('devNotifications') || '[]');
+        notifications.push({
+            type: 'login-attempt',
+            nick: nick,
+            ip: ip,
+            email: email,
+            code: code,
+            timestamp: new Date().toISOString(),
+            read: false
+        });
+        localStorage.setItem('devNotifications', JSON.stringify(notifications));
+        alert(`Alerta de Segurança: Tentativa de login na conta de desenvolvedor do IP ${ip}.`);
+        console.log(`[Simulação] Alerta de Segurança: Tentativa de login na conta de desenvolvedor do IP ${ip}.`);
+    }
+
+    function enterAnon() {
+        if (checkBan()) return;
+
+        localStorage.setItem('nick', 'anon');
+        addOnlineMember('Anônimo');
+        showHome();
+    }
+
+    function addUserRegistration(nick) {
+        let users = JSON.parse(localStorage.getItem('users') || '{}');
+        if (!users[nick]) {
+            users[nick] = {
+                ip: getSimulatedIp(),
+                isVip: false,
+                registrationDate: Date.now()
+            };
+            localStorage.setItem('users', JSON.stringify(users));
+        }
+    }
+
+    function getSimulatedIp() {
+        let ip = localStorage.getItem('simulatedIp');
+        if (!ip) {
+            ip = '192.168.1.' + Math.floor(Math.random() * 255);
+            localStorage.setItem('simulatedIp', ip);
+        }
+        return ip;
+    }
+
+    function addOnlineMember(nick) {
+        let onlineMembers = JSON.parse(localStorage.getItem('onlineMembers') || '[]');
+        if (!onlineMembers.includes(nick)) {
+            onlineMembers.push(nick);
+            localStorage.setItem('onlineMembers', JSON.stringify(onlineMembers));
+        }
+        updateOnlineCounter();
+    }
+
+    function removeOnlineMember(nick) {
+        let onlineMembers = JSON.parse(localStorage.getItem('onlineMembers') || '[]');
+        onlineMembers = onlineMembers.filter(member => member !== nick);
+        localStorage.setItem('onlineMembers', JSON.stringify(onlineMembers));
+        updateOnlineCounter();
+    }
+    
+    function updateOnlineCounter() {
+        const onlineMembers = JSON.parse(localStorage.getItem('onlineMembers') || '[]');
+        const counterElement = document.getElementById('online-counter');
+        if (counterElement) {
+            counterElement.innerText = onlineMembers.length;
+        }
+    }
+
+    function updateOnlineMembersList() {
+        const nick = localStorage.getItem('nick');
+        if (nick && nick !== 'anon') {
+             addOnlineMember(nick);
+        }
+
+        const onlineMembers = JSON.parse(localStorage.getItem('onlineMembers') || '[]');
+        const onlineMembersElement = document.getElementById('online-members-list');
+        if (onlineMembersElement) {
+            const users = JSON.parse(localStorage.getItem('users') || '{}');
+            onlineMembersElement.innerHTML = `
+                <h3>Membros Online</h3>
+                <ul>
+                    ${onlineMembers.map(memberNick => {
+                        const user = users[memberNick] || {};
+                        const isVip = user.isVip;
+                        const isDev = isDeveloper(memberNick);
+
+                        let tags = '';
+                        if (isDev) tags += `<strong class="dev-tag">[DEV]</strong>`;
+                        if (isVip) tags += `<strong class="vip-tag animate">[VIP]</strong>`;
+
+                        return `
+                            <li onmouseover="showMemberOptions(this, '${memberNick}')" onmouseleave="hideMemberOptions(this)">
+                                <span class="online-member-name">${memberNick} ${tags}</span>
+                                <div class="member-options" id="options-${memberNick}">
+                                    ${isDeveloper(nick) ?
+                                    `
+                                    <button onclick="confirmBan('${memberNick}')"><i class="fas fa-exclamation-triangle"></i></button>
+                                    <button onclick="viewIp('${memberNick}')"><i class="fas fa-eye"></i></button>
+                                    ` : ''}
+                                    ${isDeveloper(nick) && !isVip ? `<button onclick="setVip('${memberNick}')">Setar VIP</button>` : ''}
+                                </div>
+                            </li>
+                        `;
+                    }).join('')}
+                </ul>
+            `;
+        }
+        updateOnlineCounter();
+    }
+
+    function confirmBan(nick) {
+        const modal = document.createElement('div');
+        modal.className = 'confirm-modal';
+        modal.innerHTML = `
+            <div class="confirm-modal-content">
+                <h3>Confirmar Banimento</h3>
+                <p>Tem certeza que deseja banir ${nick}? Esta ação é irreversível.</p>
+                <button onclick="banMember('${nick}')">Confirmar</button>
+                <button class="back-button" onclick="document.body.removeChild(this.parentNode.parentNode)">Cancelar</button>
+            </div>
+        `;
+        document.body.appendChild(modal);
+    }
+    
+    function banMember(nick) {
+        const users = JSON.parse(localStorage.getItem('users') || '{}');
+        const user = users[nick];
+        if (user) {
+            let bannedUsers = JSON.parse(localStorage.getItem('bannedUsers') || '[]');
+            bannedUsers.push({ nick: nick, ip: user.ip });
+            localStorage.setItem('bannedUsers', JSON.stringify(bannedUsers));
+            removeOnlineMember(nick);
+            alert(`${nick} foi banido do site.`);
+        }
+        document.body.removeChild(document.querySelector('.confirm-modal'));
+        showHome();
+    }
+    
+    function viewIp(nick) {
+        const users = JSON.parse(localStorage.getItem('users') || '{}');
+        const user = users[nick];
+        if (user) {
+            alert(`IP do membro ${nick}: ${user.ip}`);
+        } else {
+            alert('Membro não encontrado.');
+        }
+    }
+    
+    function setVip(nick) {
+        let users = JSON.parse(localStorage.getItem('users') || '{}');
+        if (users[nick]) {
+            users[nick].isVip = true;
+            localStorage.setItem('users', JSON.stringify(users));
+            alert(`${nick} agora é um membro VIP! ?`);
+            updateOnlineMembersList();
+        } else {
+            alert('Membro não encontrado.');
+        }
+    }
+
+
+    function curtir(ipServidor) {
+        const nick = localStorage.getItem('nick');
+        let dailyLikes = JSON.parse(localStorage.getItem('dailyLikes') || '{}');
+
+        const today = getToday();
+        if (dailyLikes.date !== today) {
+            dailyLikes = { date: today, likedServers: {} };
+        }
+
+        if (dailyLikes.likedServers[nick]) {
+            alert('Você já curtiu um servidor hoje. Volte amanhã! ?');
+            return;
+        }
+
+        const serverToLike = servidores.find(s => s.ip === ipServidor);
+        if (serverToLike) {
+            serverToLike.curtidas++;
+            salvarCurtidas();
+
+            dailyLikes.likedServers[nick] = ipServidor;
+            localStorage.setItem('dailyLikes', JSON.stringify(dailyLikes));
+
+            showHome();
+        }
+    }
+
+    function salvarCurtidas() {
+        localStorage.setItem('servidores', JSON.stringify(servidores));
+    }
+
+    function carregarCurtidas() {
+        const data = localStorage.getItem('servidores');
+        if (data) {
+            const salvos = JSON.parse(data);
+            servidores.forEach(srv => {
+                const servidorSalvo = salvos.find(s => s.ip === srv.ip);
+                if (servidorSalvo) {
+                    srv.curtidas = servidorSalvo.curtidas;
+                }
+            });
+        }
+    }
+
+    function updateServerStatus() {
+        servidores.forEach(srv => {
+            srv.jogadores = Math.floor(Math.random() * 91) + 10;
+        });
+    }
+
+    function showHome() {
+        if (checkBan()) return;
+
+        updateServerStatus();
+
+        const isAnon = localStorage.getItem('nick') === 'anon';
+        const nick = localStorage.getItem('nick');
+        const dailyLikes = JSON.parse(localStorage.getItem('dailyLikes') || '{}');
+        const today = getToday();
+
+        if (dailyLikes.date !== today) {
+            dailyLikes.date = today;
+            dailyLikes.likedServers = {};
+            localStorage.setItem('dailyLikes', JSON.stringify(dailyLikes));
+        }
+
+        const hasLikedToday = dailyLikes.likedServers[nick] !== undefined;
+
+        const ranking = [...servidores]
+            .filter(srv => srv.regiao === filtroRegiao)
+            .sort((a, b) => b.curtidas - a.curtidas);
+
+        let rankingHTML = `<h2>?? Top Servidores (${filtroRegiao === 'Brasil' ? '????' : '??'})</h2><div class="ranking-list">`;
+        ranking.forEach((srv, i) => {
+            const top1Class = i === 0 ? 'top1' : '';
+            const canLike = !isAnon && !hasLikedToday;
+            const likeButton = `<button ${canLike ? '' : 'class="disabled"'} onclick="curtir('${srv.ip}')">?? Curtir</button>`;
+
+            rankingHTML += `
+                <div class="server-card ${top1Class}">
+                    <div class="info">
+                        <h3>${i+1}. ${i === 0 ? '??' : ''} ${srv.nome}</h3>
+                        <p>IP: <strong>${srv.ip}</strong></p>
+                        <p>Jogadores: <strong>${srv.jogadores}</strong></p>
+                        <p>Curtidas: <strong>${srv.curtidas}</strong></p>
+                    </div>
+                    <div class="actions">
+                        ${likeButton}
+                    </div>
+                </div>
+            `;
+        });
+        rankingHTML += `</div>`;
+
+        document.getElementById('content').innerHTML = `
+            <div class="analysis-box">
+                <h2>?? Análise de Servidores</h2>
+                <canvas id="analysisChart"></canvas>
+            </div>
+            <button onclick="changeRegionFilter()">Ver Servidores ${filtroRegiao === 'Brasil' ? 'Internacionais ??' : 'BR ????'}</button>
+            ${rankingHTML}
+            <div class="online-members-list" id="online-members-list"></div>
+        `;
+
+        document.getElementById('siteBanner').style.display = 'block';
+        document.getElementById('userProfileHeader').style.display = 'flex';
+        document.getElementById('profileNickHeader').innerText = localStorage.getItem('nick');
+        updateProfileImage();
+        renderChart();
+        updateDevNick();
+        updateOnlineMembersList();
+        checkNewNotifications();
+    }
+
+    function toggleUserMenu() {
+        const userMenu = document.getElementById('userMenu');
+        userMenu.style.display = userMenu.style.display === 'block' ? 'none' : 'block';
+        if (userMenu.style.display === 'block') {
+            renderUserMenu();
+        }
+    }
+
+    function renderUserMenu() {
+        const nick = localStorage.getItem('nick');
+        const isDev = isDeveloper(nick);
+        const userMenu = document.getElementById('userMenu');
+        const profileImageUrl = localStorage.getItem('profileImage') || 'https://i.imgur.com/9vB4D2h.png';
+        const users = JSON.parse(localStorage.getItem('users') || '{}');
+        const user = users[nick] || {};
+        const isVip = user.isVip;
+
+        let userTag = 'Membro';
+        if (isDev) userTag = 'Desenvolvedor';
+        if (isVip) userTag = 'VIP';
+
+        const notifications = JSON.parse(localStorage.getItem('devNotifications') || '[]');
+        const newMessagesCount = notifications.filter(n => n.type === 'new-message' && !n.read).length;
+        const newVipRequestsCount = notifications.filter(n => n.type === 'vip-request' && !n.read).length;
+        const totalNewNotifications = newMessagesCount + newVipRequestsCount;
+
+        let vipOption = '';
+        if (!isDev && !isVip) {
+            vipOption = `<li onclick="askForVip()"><i class="fas fa-star"></i> Pedir VIP</li>`;
+        }
+
+        userMenu.innerHTML = `
+            <div class="menu-header">
+                <img src="${profileImageUrl}" alt="Perfil">
+                <div>
+                    <h4>${nick}</h4>
+                    <small>${userTag}</small>
+                </div>
+            </div>
+            <ul>
+                <li onclick="showProfile()"><i class="fas fa-user-circle"></i> Perfil</li>
+                ${vipOption}
+                <li onclick="openMessages()"><i class="fas fa-envelope"></i> Todas as Mensagens
+                    ${isDev && totalNewNotifications > 0 ? `<span class="notification-badge">${totalNewNotifications}</span>` : ''}
+                </li>
+                ${isMember(nick) ? `
+                    <li onclick="openAccountSettings()"><i class="fas fa-cog"></i> Configurações da Conta</li>
+                ` : ''}
+                ${isDev ? `
+                <hr>
+                <li onclick="showDevPanel()"><i class="fas fa-tools"></i> Painel de Desenvolvedor</li>
+                ` : ''}
+                <hr>
+                <li class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Sair</li>
+            </ul>
+        `;
+    }
+
+    function askForVip() {
+        const nick = localStorage.getItem('nick');
+        alert('Seu pedido de VIP foi enviado aos desenvolvedores. Aguarde a aprovação. ?');
+
+        let devNotifications = JSON.parse(localStorage.getItem('devNotifications') || '[]');
+        devNotifications.push({
+            type: 'vip-request',
+            nick: nick,
+            timestamp: new Date().toISOString(),
+            read: false
+        });
+        localStorage.setItem('devNotifications', JSON.stringify(devNotifications));
+
+        toggleUserMenu();
+    }
+
+    function openMessages() {
+        const nick = localStorage.getItem('nick');
+        const isDev = isDeveloper(nick);
+        const userMenu = document.getElementById('userMenu');
+        userMenu.style.display = 'none';
+
+        const messages = JSON.parse(localStorage.getItem('devMessages') || '[]');
+        const devNotifications = JSON.parse(localStorage.getItem('devNotifications') || '[]');
+
+        let messageContent;
+        if (isDev) {
+            let updatedNotifications = devNotifications.map(n => ({...n, read: true}));
+            localStorage.setItem('devNotifications', JSON.stringify(updatedNotifications));
+            checkNewNotifications();
+
+            messageContent = `
+                <h3>Mensagens recebidas ??</h3>
+                ${messages.length > 0 ? messages.map(msg => `
+                    <div class="message-item">
+                        <span class="sender">${msg.sender}</span>
+                        <span class="timestamp">${new Date(msg.timestamp).toLocaleString('pt-BR')}</span>
+                        <p>${msg.content}</p>
+                    </div>
+                `).join('') : '<p>Nenhuma mensagem recebida. ??</p>'}
+                <hr>
+                <h3>Notificações de Acesso e Pedidos ??</h3>
+                ${devNotifications.length > 0 ? devNotifications.map(notif => {
+                    if (notif.type === 'login-attempt') {
+                        return `
+                        <div class="message-item">
+                            <span class="sender">?? Tentativa de Login</span>
+                            <span class="timestamp">${new Date(notif.timestamp).toLocaleString('pt-BR')}</span>
+                            <p>O usuário <strong>${notif.nick}</strong> tentou acessar sua conta de desenvolvedor do IP <strong>${notif.ip}</strong>. E-mail usado: <strong>${notif.email}</strong>, Código usado: <strong>${notif.code}</strong></p>
+                        </div>
+                        `;
+                    } else if (notif.type === 'vip-request') {
+                        return `
+                        <div class="message-item">
+                            <span class="sender">? Pedido de VIP</span>
+                            <span class="timestamp">${new Date(notif.timestamp).toLocaleString('pt-BR')}</span>
+                            <p>O usuário <strong>${notif.nick}</strong> solicitou o status VIP.</p>
+                            <button onclick="approveVip('${notif.nick}')">Aprovar</button>
+                        </div>
+                        `;
+                    }
+                    return '';
+                }).join('') : '<p>Nenhuma notificação recente. ?</p>'}
+            `;
+        } else {
+            messageContent = `
+                <h3>Enviar mensagem para o Desenvolvedor ??</h3>
+                <textarea id="devMessage" placeholder="Digite sua mensagem aqui..."></textarea>
+                <button onclick="sendMessageToDev()">Enviar</button>
+            `;
+        }
+
+        document.getElementById('content').innerHTML = `
+            <div class="profile-box">
+                <h2>Mensagens</h2>
+                ${messageContent}
+                <br>
+                <button class="back-button" onclick="showHome()">Voltar</button>
+            </div>
+        `;
+    }
+
+    function approveVip(nick) {
+        let users = JSON.parse(localStorage.getItem('users') || '{}');
+        if (users[nick]) {
+            users[nick].isVip = true;
+            localStorage.setItem('users', JSON.stringify(users));
+            alert(`${nick} agora é um membro VIP! ?`);
+
+            let devNotifications = JSON.parse(localStorage.getItem('devNotifications') || '[]');
+            devNotifications = devNotifications.filter(n => !(n.type === 'vip-request' && n.nick === nick));
+            localStorage.setItem('devNotifications', JSON.stringify(devNotifications));
+            openMessages();
+        } else {
+            alert('Usuário não encontrado.');
+        }
+    }
+
+    function sendMessageToDev() {
+        const message = document.getElementById('devMessage').value;
+        const senderNick = localStorage.getItem('nick');
+
+        if (!message.trim()) {
+            alert('A mensagem não pode ser vazia. ??');
+            return;
+        }
+
+        let messages = JSON.parse(localStorage.getItem('devMessages') || '[]');
+        messages.push({ sender: senderNick, content: message, timestamp: new Date().toISOString() });
+        localStorage.setItem('devMessages', JSON.stringify(messages));
+
+        let devNotifications = JSON.parse(localStorage.getItem('devNotifications') || '[]');
+        devNotifications.push({
+            type: 'new-message',
+            nick: senderNick,
+            read: false,
+            timestamp: new Date().toISOString()
+        });
+        localStorage.setItem('devNotifications', JSON.stringify(devNotifications));
+
+        alert('Mensagem enviada com sucesso! ??');
+        showHome();
+    }
+
+    function openAccountSettings() {
+        const userMenu = document.getElementById('userMenu');
+        userMenu.style.display = 'none';
+
+         document.getElementById('content').innerHTML = `
+            <div class="profile-box">
+                <h2>Configurações da Conta ??</h2>
+                <p>Detalhes e configurações do seu perfil.</p>
+                 <div class="profile-option">
+                    <label>Alterar Nick:</label>
+                    <input type="text" id="newNick" placeholder="Novo nick">
+                    <button onclick="updateNick()">Salvar Nick</button>
+                </div>
+                <div class="profile-option">
+                    <label>Alterar Foto:</label>
+                    <input type="file" id="newProfileImage" accept="image/*">
+                    <button onclick="updateProfileImageFromFile()">Salvar Foto</button>
+                </div>
+                <br>
+                <button class="back-button" onclick="showHome()">Voltar</button>
+            </div>
+        `;
+    }
+
+    function showDevPanel() {
+        const nick = localStorage.getItem('nick');
+        if (!isDeveloper(nick)) return;
+
+        const userMenu = document.getElementById('userMenu');
+        userMenu.style.display = 'none';
+
+        const bannedUsers = JSON.parse(localStorage.getItem('bannedUsers') || '[]');
+        const users = JSON.parse(localStorage.getItem('users') || '{}');
+        const allUserIps = Object.keys(users).map(u => users[u].ip);
+        const uniqueIps = [...new Set(allUserIps)];
+
+        let moderationContent = `
+            <div class="moderation-box">
+                <h2>Ver Painel de Desenvolvedor ??</h2>
+                <button class="back-button" onclick="showHome()">Voltar</button>
+                <div class="profile-option">
+                    <h3>Editar Banner (URL):</h3>
+                    <input type="text" id="editBannerUrl" placeholder="URL da nova imagem/GIF de banner (1080x200)">
+                    <button onclick="updateBanner()">Salvar Banner</button>
+                </div>
+                <div class="profile-option">
+                    <h3>Upar Banner (Arquivo):</h3>
+                    <input type="file" id="newBannerFile" accept="image/png, image/jpeg, image/gif">
+                    <button onclick="updateBannerFromFile()">Salvar Banner</button>
+                </div>
+                <div class="profile-option">
+                    <h3>Adicionar Servidor:</h3>
+                    <input type="text" id="newServerIp" placeholder="Ex: 127.0.0.1:7777">
+                    <select id="newServerRegion">
+                        <option value="Brasil">Brasil</option>
+                        <option value="Internacional">Internacional</option>
+                    </select>
+                    <button onclick="addServerByIp()">Adicionar Servidor</button>
+                </div>
+                <hr>
+                <h3>Gerenciar Membros ??</h3>
+                <button onclick="showModerationPanel()">Ver Painel de Moderação</button>
+                <br>
+                <button class="back-button" onclick="showHome()">Voltar</button>
+            </div>
+        `;
+        document.getElementById('content').innerHTML = moderationContent;
+    }
+
+    function showModerationPanel() {
+        const nick = localStorage.getItem('nick');
+        if (!isDeveloper(nick)) return;
+
+        const userMenu = document.getElementById('userMenu');
+        userMenu.style.display = 'none';
+
+        const bannedUsers = JSON.parse(localStorage.getItem('bannedUsers') || '[]');
+        const users = JSON.parse(localStorage.getItem('users') || '{}');
+
+        function findNicksByIp(ip) {
+            return Object.keys(users).filter(u => users[u].ip === ip);
+        }
+
+        const allUserIps = Object.keys(users).map(u => users[u].ip);
+        const uniqueIps = [...new Set(allUserIps)];
+
+        let moderationContent = `
+            <div class="moderation-box">
+                <h2>Painel de Moderação ??</h2>
+                <button class="back-button" onclick="showDevPanel()">Voltar ao Painel Dev</button>
+                <h3>Membros Banidos</h3>
+                <ul>
+                    ${bannedUsers.length > 0 ? bannedUsers.map(b => `
+                        <li>
+                            <span>${b.nick} (IP: ${b.ip})</span>
+                            <button onclick="unbanUser('${b.nick}')">Desbanir</button>
+                        </li>
+                    `).join('') : '<li>Nenhum membro banido.</li>'}
+                </ul>
+                <h3>Scan de IPs de Registrados</h3>
+                <ul>
+                    ${uniqueIps.map(ip => `
+                        <li>
+                            <strong>IP: ${ip}</strong>
+                            <ul>
+                                ${findNicksByIp(ip).map(foundNick => `
+                                    <li>${foundNick}</li>
+                                `).join('')}
+                            </ul>
+                        </li>
+                    `).join('')}
+                </ul>
+                <br>
+                <button class="back-button" onclick="showDevPanel()">Voltar ao Painel Dev</button>
+            </div>
+        `;
+        document.getElementById('content').innerHTML = moderationContent;
+    }
+
+    function unbanUser(nick) {
+        let bannedUsers = JSON.parse(localStorage.getItem('bannedUsers') || '[]');
+        bannedUsers = bannedUsers.filter(b => b.nick !== nick);
+        localStorage.setItem('bannedUsers', JSON.stringify(bannedUsers));
+        alert(`${nick} foi desbanido.`);
+        showModerationPanel();
+    }
+
+    function addServerByIp() {
+        const ip = document.getElementById('newServerIp').value.trim();
+        const regiao = document.getElementById('newServerRegion').value;
+
+        if (!ip || !ip.includes(':')) {
+            alert('IP inválido. Use o formato IP:Porta.');
+            return;
+        }
+
+        const serverName = `Servidor de teste ${Math.floor(Math.random() * 100)}`;
+
+        const newServer = {
+            nome: serverName,
+            ip: ip,
+            jogo: "GTA SA-MP",
+            curtidas: 0,
+            regiao: regiao,
+            jogadores: Math.floor(Math.random() * 91) + 10
+        };
+
+        servidores.push(newServer);
+        salvarCurtidas();
+        alert(`Servidor "${newServer.nome}" adicionado (simulado)!`);
+        showDevPanel();
+    }
+
+    function updateNick() {
+        const newNick = document.getElementById('newNick').value.trim();
+        const oldNick = localStorage.getItem('nick');
+
+        if (newNick === oldNick) {
+            alert("O novo nick é o mesmo que o anterior.");
+            return;
+        }
+
+        if (newNick.length < 3) {
+            alert('Nick muito curto.');
+            return;
+        }
+
+        if (forbiddenWords.some(word => newNick.toLowerCase().includes(word))) {
+            alert('Nick inválido, escolha outro.');
+            return;
+        }
+
+        if (isDeveloper(newNick) && newNick !== oldNick) {
+             alert('Este nick é exclusivo e não pode ser usado por outros usuários.');
+             return;
+        }
+
+        let users = JSON.parse(localStorage.getItem('users') || '{}');
+        const userData = users[oldNick];
+        delete users[oldNick];
+        users[newNick] = userData;
+        localStorage.setItem('users', JSON.stringify(users));
+
+        removeOnlineMember(oldNick);
+        addOnlineMember(newNick);
+
+        localStorage.setItem('nick', newNick);
+        document.getElementById('profileNickHeader').innerText = newNick;
+        updateDevNick();
+        alert('Nick atualizado com sucesso! ??');
+        openAccountSettings();
+    }
+
+    function updateProfileImageFromFile() {
+        const file = document.getElementById('newProfileImage').files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onloadend = function() {
+                const base64String = reader.result;
+                localStorage.setItem('profileImage', base64String);
+                document.getElementById('profileImageHeader').src = base64String;
+                alert('Foto de perfil atualizada com sucesso! ??');
+                openAccountSettings();
+            }
+            reader.readAsDataURL(file);
+        } else {
+            alert('Selecione uma imagem para fazer upload.');
+        }
+    }
+
+    function updateBanner() {
+        const newBannerUrl = document.getElementById('editBannerUrl').value.trim();
+        if (newBannerUrl) {
+            localStorage.setItem('bannerUrl', newBannerUrl);
+            document.getElementById('siteBanner').style.backgroundImage = `url('${newBannerUrl}')`;
+            alert('Banner atualizado com sucesso! ???');
+            showDevPanel();
+        } else {
+            alert('Insira uma URL de imagem válida.');
+        }
+    }
+
+    function updateBannerFromFile() {
+        const file = document.getElementById('newBannerFile').files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onloadend = function() {
+                const base64String = reader.result;
+                localStorage.setItem('bannerUrl', `url('${base64String}')`);
+                document.getElementById('siteBanner').style.backgroundImage = `url('${base64String}')`;
+                alert('Banner atualizado com sucesso! ?');
+                showDevPanel();
+            }
+            reader.readAsDataURL(file);
+        } else {
+            alert('Selecione uma imagem para fazer upload.');
+        }
+    }
+
+    function logout() {
+        const nick = localStorage.getItem('nick');
+        removeOnlineMember(nick);
+        localStorage.removeItem('nick');
+        if (onlineMembersInterval) clearInterval(onlineMembersInterval);
+        showLogin();
+    }
+
+    function renderChart() {
+        if (myChart) {
+            myChart.destroy();
+        }
+
+        const brasilServers = servidores.filter(s => s.regiao === "Brasil");
+        const bomCount = brasilServers.filter(s => s.jogadores > 50).length;
+        const ruimCount = brasilServers.length - bomCount;
+
+        const ctx = document.getElementById('analysisChart').getContext('2d');
+        myChart = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Status Bom (>50 jogadores)', 'Status Ruim (<=50 jogadores)'],
+                datasets: [{
+                    data: [bomCount, ruimCount],
+                    backgroundColor: ['#28a745', '#dc3545'],
+                    hoverBackgroundColor: ['#218838', '#c82333']
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            color: 'var(--text-primary)'
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(tooltipItem) {
+                                const label = tooltipItem.label || '';
+                                const value = tooltipItem.raw;
+                                const total = bomCount + ruimCount;
+                                const percentage = total > 0 ? (value / total * 100).toFixed(1) : 0;
+                                return `${label}: ${value} (${percentage}%)`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    function updateDevNick() {
+        const nickHeader = document.getElementById('profileNickHeader');
+        if (isDeveloper(nickHeader.innerText)) {
+            nickHeader.classList.add('dev-nick', 'animate');
+        } else {
+            nickHeader.classList.remove('dev-nick', 'animate');
+        }
+    }
+
+    function updateProfileImage() {
+        const profileImage = localStorage.getItem('profileImage');
+        if (profileImage) {
+            document.getElementById('profileImageHeader').src = profileImage;
+        }
+    }
+
+    function updateBannerFromStorage() {
+        const bannerUrl = localStorage.getItem('bannerUrl');
+        if (bannerUrl) {
+            document.getElementById('siteBanner').style.backgroundImage = bannerUrl;
+        }
+    }
+
+    function checkNewNotifications() {
+        const devNotifications = JSON.parse(localStorage.getItem('devNotifications') || '[]');
+        const newMessagesCount = devNotifications.filter(n => n.type === 'new-message' && !n.read).length;
+        const newVipRequestsCount = devNotifications.filter(n => n.type === 'vip-request' && !n.read).length;
+
+        const totalNewNotifications = newMessagesCount + newVipRequestsCount;
+
+        const notificationBadge = document.getElementById('notification-badge');
+
+        if (notificationBadge) {
+            if (totalNewNotifications > 0) {
+                notificationBadge.innerText = totalNewNotifications;
+                notificationBadge.style.display = 'inline-block';
+            } else {
+                notificationBadge.style.display = 'none';
+            }
+        }
+    }
+
+    function changeRegionFilter() {
+        filtroRegiao = filtroRegiao === "Brasil" ? "Internacional" : "Brasil";
+        showHome();
+    }
+
+    // Inicialização
+    carregarCurtidas();
+    updateBannerFromStorage();
+
+    if (!localStorage.getItem('nick')) {
+        showLogin();
+    } else {
+        const banned = checkBan();
+        if (!banned) {
+            showHome();
+            onlineMembersInterval = setInterval(updateOnlineMembersList, 5000);
+            if (isDeveloper(localStorage.getItem('nick'))) {
+                setInterval(checkNewNotifications, 10000);
+            }
+        }
+    }
+</script>
+</body>
+</html>
